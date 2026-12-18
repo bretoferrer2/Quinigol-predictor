@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827"><meta name="description" content="Analizador estadístico de una columna de Quinigol"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><title>Quinigol Predictor</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--panel2:#1a2940;--line:#2a3a53;--txt:#edf3fb;--muted:#9aabc1;--green:#51d6a1;--gold:#f3c969;--blue:#77b7ff}*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#101b2d,#0b1220 360px);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:0 0 40px}.wrap{max-width:760px;margin:auto;padding:18px 14px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 20px}.brand{font-weight:850;font-size:21px;letter-spacing:-.6px}.brand span{color:var(--green)}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:6px 9px}.hero{padding:20px;border:1px solid #2b4560;border-radius:20px;background:radial-gradient(circle at 90% 0%,#1d4560 0,transparent 45%),linear-gradient(135deg,#17263b,#111b2c);margin-bottom:16px}.hero h1{font-size:24px;line-height:1.12;margin:0 0 8px}.hero p{margin:0;color:#b5c5d9;line-height:1.5;font-size:13px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:13px 0}.panel h2{font-size:16px;margin:0 0 12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px}.field input,.teamname,.pct{width:100%;background:#0d1726;border:1px solid var(--line);border-radius:9px;color:var(--txt);padding:10px;font:inherit;min-width:0}.field input:focus,.teamname:focus,.pct:focus{outline:2px solid #3c8dca;border-color:transparent}.match{border:1px solid var(--line);background:#111b2b;border-radius:14px;margin:10px 0;overflow:hidden}.matchhead{display:grid;grid-template-columns:34px 1fr 1fr;gap:8px;align-items:center;padding:11px}.num{background:#243951;color:var(--blue);font-weight:800;border-radius:8px;text-align:center;padding:7px}.teamname{padding:8px;font-size:13px}.matchbody{padding:0 11px 12px}.pickrow{display:flex;align-items:center;gap:7px;margin:7px 0 10px}.pickrow label{font-size:12px;color:var(--muted)}select{background:#0b1625;color:white;border:1px solid #3a526f;border-radius:8px;padding:8px;font-weight:800}.matrix{display:grid;grid-template-columns:66px repeat(4,1fr);gap:5px;align-items:center}.matrix .head{font-size:10px;color:var(--muted);text-align:center}.matrix .src{font-size:11px;color:#c0ccdc}.pct{padding:7px 3px;text-align:center;font-size:12px}.hint{font-size:11px;color:var(--muted);line-height:1.45;margin-top:8px}.weights{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.weights .field input{text-align:center}.btn{border:0;border-radius:12px;padding:13px 16px;font-weight:800;font-size:14px;cursor:pointer}.primary{background:var(--green);color:#082219;width:100%;margin-top:8px}.secondary{background:#23364f;color:#dce9f7}.results{display:none}.bigprob{font-size:32px;font-weight:850;color:var(--green);letter-spacing:-1px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{background:#0e1929;border:1px solid var(--line);border-radius:12px;padding:12px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:18px;margin-top:4px}.table{width:100%;border-collapse:collapse;font-size:13px}.table td,.table th{padding:9px 5px;border-bottom:1px solid var(--line);text-align:right}.table td:first-child,.table th:first-child{text-align:left}.table th{color:var(--muted);font-weight:600}.note{font-size:11px;color:var(--muted);line-height:1.5}.pill{display:inline-block;background:#193b35;color:var(--green);border-radius:30px;padding:5px 9px;font-size:11px;font-weight:700}.footer{text-align:center;color:#71849d;font-size:11px;padding:16px 5px}@media(max-width:390px){.matrix{grid-template-columns:54px repeat(4,1fr);gap:3px}.pct{font-size:11px;padding:7px 1px}.hero h1{font-size:21px}.matchhead{grid-template-columns:30px 1fr 1fr;gap:5px}}
+</style></head>
+<body><main class="wrap">
+<div class="top"><div class="brand">⚽ QUINIGOL <span>PREDICTOR</span></div><div class="tag">ANÁLISIS · 1 COLUMNA</div></div>
+<section class="hero"><h1>Calcula el potencial de tu columna</h1><p>Combina porcentajes LAE, estimación real y apuestas jugadas para estimar probabilidades, posibles acertantes y premios. No predice resultados seguros.</p></section>
+<section class="panel"><h2>Cargar porcentajes oficiales LAE</h2><p class="hint">Sube el PDF de estadísticas de pronósticos de Quinigol descargado de Loterías y Apuestas del Estado. Selecciona el PDF oficial de estadísticas de pronósticos descargado de LAE. La app intentará leer los 12 equipos y sus porcentajes 0, 1, 2 y M y rellenará la fuente LAE. La descarga del PDF es manual: LAE no ofrece aquí una API pública estable para actualizarlo en segundo plano.</p><div class="grid2"><div class="field"><label>PDF oficial de LAE</label><input id="laePdf" type="file" accept="application/pdf"></div><div class="field"><label>Temporada / jornada (referencia)</label><input id="jornadaRef" type="text" placeholder="2026-27 · Jornada 33"></div></div><div class="hint" id="importStatus">La fuente LAE refleja pronósticos/apuestas registrados hasta la fecha indicada, no una probabilidad objetiva. La fuente “Real” debe introducirse manualmente a partir de cuotas o un modelo propio; “Jugados” sirve para estimar cuántos boletos compartirían tu acierto. <a href="https://www.loteriasyapuestas.es/es/jugar/quinigol" target="_blank" rel="noopener" style="color:#77b7ff">Abrir Quinigol oficial de LAE</a>.</div></section>
+<section class="panel"><h2>Datos de la jornada</h2><div class="grid2"><div class="field"><label>Bote acumulado (€)</label><input id="bote" type="number" min="0" step="0.01" value="50000"></div><div class="field"><label>Recaudación estimada (€)</label><input id="recaudacion" type="number" min="1" step="1" value="150000"></div></div><div class="hint">Se estima 1 € por apuesta simple. Cambia estos datos por los de la jornada.</div></section>
+<section class="panel"><h2>Mezcla de fuentes</h2><div class="weights"><div class="field"><label>LAE oficial (%)</label><input id="wlae" type="number" min="0" max="100" value="35"></div><div class="field"><label>Real (%)</label><input id="wreal" type="number" min="0" max="100" value="40"></div><div class="field"><label>Otros jugados (%)</label><input id="wjug" type="number" min="0" max="100" value="25"></div></div><div class="hint">Pesos iniciales orientativos; se normalizan automáticamente.</div></section>
+<section class="panel"><h2>Los seis partidos y tu pronóstico</h2><div class="hint">Para cada equipo introduce el porcentaje de 0, 1, 2 y M en cada fuente. Los valores se normalizan aunque no sumen exactamente 100.</div><div id="matches"></div><button class="btn primary" id="calc">CALCULAR MI PRONÓSTICO</button></section>
+<section class="panel results" id="results"><h2>Resultado del análisis</h2><div class="pill">ESTIMACIÓN ESTADÍSTICA</div><div style="margin:12px 0 4px;color:var(--muted);font-size:12px">Probabilidad estimada de acertar los 6</div><div class="bigprob" id="p6">—</div><div class="stats" style="margin:14px 0"><div class="stat"><small>Probabilidad de 5 o 6</small><strong id="p56">—</strong></div><div class="stat"><small>Probabilidad de obtener algún premio (2+)</small><strong id="p2">—</strong></div><div class="stat"><small>Popularidad estimada de tu columna</small><strong id="pop">—</strong></div><div class="stat"><small>Acertantes rivales estimados si sale tu columna</small><strong id="rivals">—</strong></div><div class="stat"><small>Retorno esperado por apuesta (estimación)</small><strong id="expected">—</strong></div></div><h2 style="margin-top:18px">Premio estimado por categoría</h2><table class="table"><thead><tr><th>Aciertos</th><th>Prob. de tu columna</th><th>Premio orientativo</th></tr></thead><tbody id="prizes"></tbody></table><div class="note" id="assumptions" style="margin-top:12px"></div></section>
+<section class="panel"><h2>Cómo se calcula</h2><p class="note">Para cada equipo se combinan las tres fuentes según los pesos elegidos. La probabilidad de un marcador (por ejemplo 2-1) se aproxima multiplicando las probabilidades del equipo local y visitante. La probabilidad de la columna completa se calcula multiplicando las de los seis partidos, suponiendo independencia entre encuentros.</p><p class="note">Para estimar el reparto, se usa la recaudación como aproximación al número de apuestas y la popularidad de los resultados jugados para estimar cuántos boletos rivales compartirían aciertos. Los premios reales dependen del escrutinio oficial, del número de acertantes y de las reglas vigentes.</p></section>
+<div class="footer">Versión 2.0 · Los datos se guardan en este dispositivo · Herramienta orientativa, no garantiza premios · Solo mayores de 18 años.</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+const outcomes=['0','1','2','M'], sources=[['LAE','lae'],['Real','real'],['Jugados','jug']];
+const matches=document.getElementById('matches');
+for(let i=0;i<6;i++){
+ const card=document.createElement('div');card.className='match';card.innerHTML=`<div class="matchhead"><div class="num">${i+1}</div><input class="teamname" id="home${i}" value="Local ${i+1}" aria-label="Equipo local"><input class="teamname" id="away${i}" value="Visitante ${i+1}" aria-label="Equipo visitante"></div><div class="matchbody"><div class="pickrow"><label>Tu marcador:</label><select id="pick${i}">${outcomes.flatMap(a=>outcomes.map(b=>`<option value="${a}${b}" ${a==='1'&&b==='0'?'selected':''}>${a} - ${b}</option>`)).join('')}</select><span class="hint">M = 3 o más goles</span></div>${['home','away'].map(side=>`<div style="font-size:11px;color:#c3d2e5;margin:10px 0 5px;font-weight:700">${side==='home'?'LOCAL':'VISITANTE'} · ${side==='home'?'goles del local':'goles del visitante'}</div><div class="matrix"><div></div>${outcomes.map(o=>`<div class="head">${o}</div>`).join('')}${sources.map(([label,key])=>`<div class="src">${label}</div>${outcomes.map((o,j)=>`<input class="pct" type="number" min="0" max="100" step="0.1" value="25" id="${side}${i}_${key}_${j}" aria-label="${side} ${label} ${o}">`).join('')}`).join('')}</div>`).join('') }</div>`;
+ matches.appendChild(card);
+}
+const num=id=>Math.max(0,Number(document.getElementById(id).value)||0);
+const STORAGE_KEY='quinigol-predictor-v2';
+function saveForm(){const data={};document.querySelectorAll('input,select').forEach(el=>{if(el.id && el.type!=='file')data[el.id]=el.value});try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}catch(e){}}
+function restoreForm(){try{const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');Object.entries(data).forEach(([id,value])=>{const el=document.getElementById(id);if(el && el.type!=='file')el.value=value;});}catch(e){}}
+restoreForm();
+document.addEventListener('input',e=>{if(e.target.matches('input,select'))saveForm()});
+document.addEventListener('change',e=>{if(e.target.matches('input,select'))saveForm()});
+function dist(side,i,source){let a=outcomes.map((_,j)=>num(`${side}${i}_${source}_${j}`)),s=a.reduce((x,y)=>x+y,0);return s?a.map(x=>x/s):[.25,.25,.25,.25]}
+function blend(side,i){let ws=[num('wlae'),num('wreal'),num('wjug')],sum=ws.reduce((a,b)=>a+b,0);if(!sum)ws=[1,1,1],sum=3;let ds=['lae','real','jug'].map(k=>dist(side,i,k));return outcomes.map((_,j)=>ds.reduce((v,d,k)=>v+d[j]*ws[k]/sum,0))}
+function fmt(p){if(!isFinite(p))return '—';if(p===0)return '0 %';if(p<.000001)return (p*100).toExponential(2)+' %';return (p*100).toLocaleString('es-ES',{maximumFractionDigits:5})+' %'}
+function eur(v){return isFinite(v)&&v>0?v.toLocaleString('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:2}):'—'}
+function poisson(ps){let d=[1,0,0,0,0,0,0];for(const p of ps){let n=Array(7).fill(0);for(let k=0;k<=6;k++){n[k]+=d[k]*(1-p);if(k<6)n[k+1]+=d[k]*p}d=n}return d}
+document.getElementById('calc').addEventListener('click',()=>{
+ let ps=[],qs=[],labels=[];for(let i=0;i<6;i++){let h=blend('home',i),a=blend('away',i),pick=document.getElementById(`pick${i}`).value,hi=outcomes.indexOf(pick[0]),ai=outcomes.indexOf(pick[1]);ps.push(h[hi]*a[ai]);let jh=dist('home',i,'jug'),ja=dist('away',i,'jug');qs.push(jh[hi]*ja[ai]);labels.push(`${document.getElementById(`home${i}`).value} ${pick} ${document.getElementById(`away${i}`).value}`)}
+ const probs=poisson(ps), crowd=poisson(qs), rev=num('recaudacion'),bote=num('bote'),tickets=rev; if(rev<=0){alert('Introduce una recaudación estimada mayor que cero.');return;} let p6=probs[6],p56=probs[5]+probs[6],p2=probs.slice(2).reduce((x,y)=>x+y,0),comboPop=qs.reduce((x,y)=>x*y,1),rivals=Math.max(0,(tickets-1)*comboPop);
+ document.getElementById('p6').textContent=fmt(p6);document.getElementById('p56').textContent=fmt(p56);document.getElementById('p2').textContent=fmt(p2);document.getElementById('pop').textContent=fmt(comboPop);document.getElementById('rivals').textContent=rivals.toLocaleString('es-ES',{maximumFractionDigits:2});
+ // Reparto orientativo configurable en el código; NO sustituye las reglas ni el escrutinio oficial de LAE.
+ const cats=[{k:6,fund:rev*.10+bote},{k:5,fund:rev*.09},{k:4,fund:rev*.08},{k:3,fund:rev*.08},{k:2,fund:rev*.20}];
+ const tbody=document.getElementById('prizes');tbody.innerHTML='';let expectedReturn=0;cats.forEach(c=>{let rivalProb=crowd[c.k],expectedWinners=1+(tickets-1)*rivalProb,award=c.fund/Math.max(1,expectedWinners);expectedReturn+=probs[c.k]*award;let tr=document.createElement('tr');tr.innerHTML=`<td>${c.k}</td><td>${fmt(probs[c.k])}</td><td>${eur(award)}</td>`;tbody.appendChild(tr)});document.getElementById('expected').textContent=eur(expectedReturn);
+ document.getElementById('assumptions').textContent=`Tu columna: ${labels.join(' · ')}. Para el reparto se estima el número de boletos que compartirían exactamente k de tus seis resultados usando los porcentajes de “Jugados”. El cálculo supone que la popularidad introducida representa la distribución de apuestas y que cada apuesta cuesta 1 €. Los acertantes esperados incluyen tu boleto más los rivales estimados. Se usan porcentajes orientativos codificados en la aplicación (10 %, 9 %, 8 %, 8 % y 20 %); no se han verificado para esta jornada y no sustituyen las reglas oficiales. El bote se añade a primera categoría. No se simulan con exactitud los arrastres por categorías sin acertantes ni el traslado a bote cuando el premio de 2 aciertos es inferior a 1 €. El escrutinio oficial puede diferir mucho.`;
+ document.getElementById('results').style.display='block';document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+// Importador del PDF oficial de porcentajes LAE (el usuario selecciona el documento descargado).
+const pdfInput=document.getElementById('laePdf');
+if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}
+pdfInput.addEventListener('change',async ev=>{
+ const file=ev.target.files?.[0]; if(!file)return;
+ const status=document.getElementById('importStatus');
+ try{
+  if(!window.pdfjsLib)throw new Error('No se pudo cargar el lector PDF. Comprueba tu conexión a internet.');
+  status.textContent='Leyendo PDF…';
+  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+  let lines=[];
+  for(let n=1;n<=pdf.numPages;n++){
+   const page=await pdf.getPage(n), content=await page.getTextContent(), rows={};
+   for(const it of content.items){if(!it.str?.trim())continue;const y=Math.round(it.transform[5]);(rows[y]??=[]).push({x:it.transform[4],s:it.str.trim()});}
+   for(const y of Object.keys(rows).sort((a,b)=>b-a))lines.push(rows[y].sort((a,b)=>a.x-b.x).map(x=>x.s).join(' ').replace(/\s+/g,' '));
+  }
+  const found=[];
+  for(const line of lines){
+   // Formato habitual: número de equipo, nombre y cuatro porcentajes decimales.
+   const m=line.match(/^\s*\d{1,2}\s+(.+?)\s+(\d{1,2}[,.]\d)\s+(\d{1,2}[,.]\d)\s+(\d{1,2}[,.]\d)\s+(\d{1,2}[,.]\d)\s*$/);
+   if(m)found.push({name:m[1].replace(/^\d+\s*/,''),v:m.slice(2).map(x=>Number(x.replace(',','.'))) });
+  }
+  if(found.length<12)throw new Error('No he encontrado las 12 filas de equipos. Usa el PDF de «Estadísticas de pronósticos» de LAE, no el de resultados.');
+  const rows=found.slice(-12);
+  for(let i=0;i<6;i++){
+   const h=rows[i*2],a=rows[i*2+1];
+   document.getElementById('home'+i).value=h.name.replace(/^\d+\s*/, '');
+   document.getElementById('away'+i).value=a.name.replace(/^\d+\s*/, '');
+   for(let j=0;j<4;j++){
+    document.getElementById(`home${i}_lae_${j}`).value=h.v[j];
+    document.getElementById(`away${i}_lae_${j}`).value=a.v[j];
+   }
+  }
+  status.textContent=`Importación correcta: ${rows.length} equipos detectados. Fuente LAE rellenada. Verifica nombres y porcentajes; fecha de actualización: la indicada en el PDF.`;
+ }catch(err){status.textContent='No se pudo importar: '+err.message;}
+});
+// La versión Android se ejecuta desde assets; la PWA registra el service worker solo cuando está alojada en HTTPS.
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>

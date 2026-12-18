@@ -1,0 +1,33 @@
+QUINIGOL PREDICTOR 2.0
+
+CONTENIDO
+- app/src/main/assets/index.html: aplicación web adaptable a móvil.
+- app/src/main/assets/manifest.webmanifest y sw.js: soporte PWA para hosting HTTPS.
+- app/src/main/java/es/quinigol/predictor/MainActivity.java: aplicación Android WebView.
+- app/src/main/AndroidManifest.xml: manifiesto Android.
+- settings.gradle, build.gradle, app/build.gradle: proyecto Gradle.
+- .github/workflows/build-android.yml: compilación automática del APK debug.
+
+MEJORAS
+- Proyecto Android Gradle estructurado y con la página ubicada en assets.
+- Guardado automático local de los campos de la jornada.
+- Corregido el indicador de acertantes rivales (elimina una resta indebida de un boleto).
+- Se mantienen las fuentes LAE, Real y Jugados, el importador PDF y el análisis de 2 a 6 aciertos.
+
+COMPILAR APK
+Requiere JDK 17, Android SDK y Gradle 8.9.
+Ejecuta desde la carpeta raíz: gradle assembleDebug
+El APK estará en app/build/outputs/apk/debug/app-debug.apk.
+
+También puedes subir el proyecto a GitHub y ejecutar Actions > Build Android APK. Descarga el artefacto Quinigol-Predictor-APK.
+
+LIMITACIONES IMPORTANTES
+- Los porcentajes LAE son pronósticos/apuestas publicados, no probabilidades objetivas.
+- La fuente Real se introduce manualmente; no hay conexión automática a cuotas o resultados.
+- La independencia entre goles/equipos y partidos es una simplificación estadística.
+- Acertantes y premios son estimaciones, no resultados oficiales.
+- Los porcentajes de fondos de premios del cálculo son supuestos orientativos heredados del código, no una confirmación de las reglas vigentes de cada jornada. Comprueba las bases y el escrutinio oficial de SELAE.
+- La importación PDF utiliza PDF.js desde CDN y requiere conexión a Internet.
+- Los datos se guardan localmente y no se sincronizan entre dispositivos.
+
+Solo mayores de 18 años. Juega con responsabilidad.

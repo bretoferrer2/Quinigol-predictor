@@ -1,0 +1,9 @@
+{
+  "name": "Quinigol Predictor",
+  "short_name": "Quinigol",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "description": "Analizador estadístico orientativo de una columna de Quinigol"
+}
