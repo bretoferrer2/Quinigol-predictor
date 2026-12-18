@@ -1,0 +1,1 @@
+# Quinigol-predictor
